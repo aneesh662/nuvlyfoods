@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuvly | Foods</title>
+
+  <!-- Google Fonts (Figma style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --bg1:#7b001c;
+      --bg2:#b3002a;
+      --accent:#ffb100;
+      --accent2:#ff7a00;
+      --white:#ffffff;
+      --muted:rgba(255,255,255,.75);
+      --card:rgba(255,255,255,.08);
+      --stroke:rgba(255,255,255,.14);
+      --shadow: 0 16px 40px rgba(0,0,0,.28);
+      --radius:22px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--white);
+      background: radial-gradient(1100px 700px at 12% 30%, rgba(255,177,0,.35), transparent 55%),
+                  radial-gradient(900px 500px at 68% 40%, rgba(255,122,0,.26), transparent 60%),
+                  linear-gradient(120deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Container */
+    .container{width:min(1180px,92%);margin:auto}
+
+    /* Top Nav */
+    .nav{
+      position:sticky; top:0; z-index:99;
+      backdrop-filter: blur(16px);
+      background: rgba(90,0,18,.45);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 0;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+    .brand .logo{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid;place-items:center;
+      box-shadow:0 12px 26px rgba(255,177,0,.25);
+    }
+    .brand .logo i{color:#3c0010}
+    .brand span{line-height:1}
+    .brand small{
+      display:block; font-weight:500;
+      opacity:.8; font-size:12px;
+    }
+
+    .links{
+      display:flex; align-items:center; gap:22px;
+      font-weight:500;
+      font-size:14px;
+    }
+    .links a{
+      opacity:.9;
+      padding:10px 10px;
+      border-radius:12px;
+      transition:.25s;
+    }
+    .links a:hover{
+      background:rgba(255,255,255,.08);
+      opacity:1;
+      transform: translateY(-1px);
+    }
+
+    .nav-cta{
+      display:flex; align-items:center; gap:10px;
+    }
+
+    .btn{
+      border:none; cursor:pointer;
+      border-radius:14px;
+      padding:12px 16px;
+      font-family:inherit;
+      font-weight:600;
+      transition:.25s;
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#2d0010;
+      box-shadow:0 16px 30px rgba(255,177,0,.22);
+    }
+    .btn-primary:hover{transform: translateY(-2px)}
+    .btn-ghost{
+      background: rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--white);
+    }
+    .btn-ghost:hover{transform: translateY(-2px); background:rgba(255,255,255,.12)}
+
+    /* Mobile Menu */
+    .menu-btn{
+      display:none;
+      width:44px;height:44px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.08);
+      color:#fff;
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;
+      padding:52px 0 26px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:26px;
+      align-items:center;
+    }
+
+    .hero-left{
+      position:relative;
+      border-radius: var(--radius);
+      padding:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    /* Decorative leaves like model */
+    .leaf{
+      position:absolute;
+      width:320px;height:320px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,177,0,.95), rgba(255,122,0,.25) 68%, transparent 72%);
+      opacity:.9;
+      transform: rotate(20deg);
+      border-radius: 60% 40% 55% 45% / 55% 45% 55% 45%;
+    }
+    .leaf.one{left:-110px; top:-70px}
+    .leaf.two{left:120px; bottom:-140px; transform: rotate(-30deg); opacity:.75}
+
+    .bowl{
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:22px 0;
+    }
+
+    .bowl-card{
+      width:min(420px, 95%);
+      border-radius: 28px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 22px 45px rgba(0,0,0,.35);
+      overflow:hidden;
+      transform: rotate(-2deg);
+    }
+    .bowl-card img{
+      width:100%;
+      height:420px;
+      object-fit:cover;
+      filter:saturate(1.1) contrast(1.04);
+    }
+
+    .hero-right{
+      padding:18px 4px;
+    }
+    .hero-right h1{
+      font-size: clamp(34px, 4.5vw, 64px);
+      line-height:1.02;
+      letter-spacing:-1px;
+      margin-bottom:14px;
+      text-shadow:0 12px 26px rgba(0,0,0,.25);
+    }
+    .hero-right p{
+      color: var(--muted);
+      font-size:15px;
+      line-height:1.7;
+      max-width:520px;
+      margin-bottom:18px;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      margin-bottom:14px;
+      width:fit-content;
+      font-size:13px;
+      color: rgba(255,255,255,.92);
+    }
+    .badge i{color: var(--accent)}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:22px;
+    }
+    .stat{
+      border-radius:18px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      padding:14px;
+    }
+    .stat h3{font-size:18px}
+    .stat p{font-size:12px;color:var(--muted);margin-top:2px}
+
+    /* Sections */
+    section{padding:56px 0}
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .section-head h2{
+      font-size:28px;
+      letter-spacing:-.4px;
+    }
+    .section-head p{
+      color:var(--muted);
+      max-width:520px;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    /* About */
+    .about{
+      border-top:1px solid rgba(255,255,255,.07);
+    }
+    .about-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .about-card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+    }
+    .about-list{
+      margin-top:14px;
+      display:grid;
+      gap:10px;
+    }
+    .tick{
+      display:flex; gap:10px; align-items:flex-start;
+      color: rgba(255,255,255,.92);
+      font-size:14px;
+    }
+    .tick i{
+      color: var(--accent);
+      margin-top:3px;
+    }
+
+    /* Foods */
+    .foods{
+      border-top:1px solid rgba(255,255,255,.07);
+    }
+    .foods-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+    .food-card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      transition:.25s;
+    }
+    .food-card:hover{transform: translateY(-6px)}
+    .food-thumb{
+      height:170px;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      margin-bottom:12px;
+      background:rgba(0,0,0,.18);
+    }
+    .food-thumb img{width:100%; height:100%; object-fit:cover}
+    .food-top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+    }
+    .price{
+      font-weight:800;
+      color: var(--accent);
+      letter-spacing:.3px;
+    }
+    .food-card p{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+      line-height:1.55;
+    }
+
+    /* Contact */
+    .contact{
+      border-top:1px solid rgba(255,255,255,.07);
+      padding-bottom:90px;
+    }
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .contact-card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:20px;
+    }
+    .field{
+      display:grid;
+      gap:8px;
+      margin-bottom:12px;
+    }
+    .field label{
+      font-size:12px;
+      color: rgba(255,255,255,.88);
+      opacity:.9;
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color:#fff;
+      outline:none;
+      font-family:inherit;
+      transition:.2s;
+    }
+    input:focus, textarea:focus{
+      border-color: rgba(255,177,0,.55);
+      box-shadow: 0 0 0 4px rgba(255,177,0,.12);
+    }
+    textarea{min-height:120px; resize:none}
+
+    .mini{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .mini span{
+      display:flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .mini i{color:var(--accent)}
+
+    /* Footer */
+    footer{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding:22px 0;
+      background: rgba(40,0,10,.35);
+    }
+    .footer-inner{
+      display:flex; justify-content:space-between; align-items:center;
+      gap:12px; flex-wrap:wrap;
+    }
+    .social{
+      display:flex; gap:10px;
+    }
+    .icon-btn{
+      width:44px;height:44px;
+      border-radius:16px;
+      display:grid;place-items:center;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      transition:.2s;
+    }
+    .icon-btn:hover{transform: translateY(-2px); background:rgba(255,255,255,.12)}
+    .copyright{color:var(--muted); font-size:13px}
+
+    /* Floating WhatsApp */
+    .wa-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:999;
+      width:58px;height:58px;
+      border-radius:20px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, #25D366, #0bbf58);
+      box-shadow:0 18px 40px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.18);
+      transition:.25s;
+    }
+    .wa-float:hover{transform: translateY(-4px)}
+    .wa-float i{font-size:26px;color:#ffffff}
+
+    /* Reveal animation */
+    .reveal{
+      opacity:0;
+      transform: translateY(18px);
+      transition: .7s ease;
+    }
+    .reveal.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+      .foods-grid{grid-template-columns:repeat(2,1fr)}
+      .links{display:none}
+      .menu-btn{display:grid;place-items:center}
+    }
+    @media (max-width: 560px){
+      .foods-grid{grid-template-columns:1fr}
+      .bowl-card img{height:360px}
+      .hero-left{padding:18px}
+    }
+
+    /* Mobile dropdown menu */
+    .mobile-menu{
+      display:none;
+      padding-bottom:14px;
+    }
+    .mobile-menu a{
+      display:block;
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      margin-top:10px;
+      font-weight:500;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#home">
+          <div class="logo"><i class="fa-solid fa-bowl-food"></i></div>
+          <span>Nuvly <small>Foods</small></span>
+        </a>
+
+        <nav class="links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#foods">Foods</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-cta">
+          <button class="btn btn-ghost" onclick="scrollToId('foods')">
+            <i class="fa-solid fa-utensils"></i> View Foods
+          </button>
+          <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#foods" onclick="closeMenu()">Foods</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="hero container" id="home">
+    <div class="hero-grid">
+
+      <!-- Left image (model style) -->
+      <div class="hero-left reveal">
+        <div class="leaf one"></div>
+        <div class="leaf two"></div>
+
+        <div class="bowl">
+          <div class="bowl-card">
+            <!-- ✅ Fixed path -->
+            <img src="assets/img/pic00.png" alt="Food">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right text -->
+      <div class="hero-right reveal">
+        <div class="badge">
+          <i class="fa-solid fa-star"></i>
+          Fresh • Fast • Delicious
+        </div>
+
+        <h1>Nuvly Foods.</h1>
+        <p>
+          We serve premium quality Foods with bold flavors — perfect for families, offices,
+          and events. Order your favorites and enjoy fast delivery with a modern dining experience.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="scrollToId('foods')">
+            <i class="fa-solid fa-bowl-rice"></i> Explore Foods
+          </button>
+          <button class="btn btn-ghost" onclick="scrollToId('contact')">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp Order
+          </button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <h3>500+</h3>
+            <p>Happy Customers</p>
+          </div>
+        <!--  <div class="stat">
+            <h3>4.9★</h3>
+            <p>Food Ratings</p>
+          </div>
+          <div class="stat">
+            <h3>15 Min</h3>
+            <p>Fast Delivery</p>
+          </div>-->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>About Our Food Business</h2>
+          <p>
+            We create fresh Foods with high-quality ingredients. Our recipes are made to satisfy
+            cravings with a premium taste and elegant presentation.
+          </p>
+        </div>
+      </div>
+
+    <div class="about-grid">
+        <div class="about-card reveal">
+          <h3 style="font-size:18px;margin-bottom:10px;">Why Customers Love Us</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.7;">
+            From sambar powder to signature bowls, we deliver a modern menu that fits
+            any mood. Our team focuses on hygiene, taste, and speed.
+          </p>
+
+          <div class="about-list">
+            <div class="tick"><i class="fa-solid fa-circle-check"></i> Premium ingredients with daily freshness</div>
+            <div class="tick"><i class="fa-solid fa-circle-check"></i> Fast delivery & packaging quality</div>
+            <div class="tick"><i class="fa-solid fa-circle-check"></i> Catering for events & parties</div>
+            <div class="tick"><i class="fa-solid fa-circle-check"></i> Delicious menu for all ages</div>
+          </div>
+        </div>
+
+      <div class="about-card reveal">
+          <h3 style="font-size:18px;margin-bottom:10px;">Catering + Bulk Orders</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.7;">
+            Need food for office lunch, birthday party, or events? We provide affordable
+            bulk ordering with customized menu packages.
+          </p>
+
+          <div class="mini">
+            <span><i class="fa-solid fa-truck-fast"></i> Quick Delivery</span>
+            <span><i class="fa-solid fa-shield-heart"></i> Hygienic Kitchen</span>
+            <span><i class="fa-solid fa-fire"></i> Hot & Fresh</span>
+          </div>
+
+          <div style="margin-top:14px;">
+            <button class="btn btn-primary" onclick="scrollToId('contact')">
+              <i class="fa-brands fa-whatsapp"></i> Contact for Catering
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>  
+
+  <!-- FOODS -->
+  <section class="foods" id="foods">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Our Popular Foods</h2>
+          <p>
+            A modern menu crafted for taste lovers. Tap any item and order easily via WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="foods-grid">
+
+        <div class="food-card reveal">
+          <div class="food-thumb">
+            <!-- ✅ Fixed path + extension -->
+            <img src="assets/img/pic01.png" alt="Sambar Powder">
+          </div>
+          <div class="food-top">
+            <h3 style="font-size:16px;">Sambar Powder</h3>
+            <div class="price">RS 50</div>
+          </div>
+          <p>Aromatic sambar powder made with roasted spices — rich, authentic South Indian flavor.</p>
+          <button class="btn btn-ghost" style="margin-top:12px;width:100%;" onclick="quickOrder('Sambar Powder')">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </button>
+        </div>
+
+        <div class="food-card reveal">
+          <div class="food-thumb">
+            <!-- ✅ Fixed path -->
+            <img src="assets/img/pic02.png" alt="Papadavada">
+          </div>
+          <div class="food-top">
+            <h3 style="font-size:16px;">Papadavada</h3>
+            <div class="price">RS 40</div>
+          </div>
+          <p>Crispy papadava</p>
+          <button class="btn btn-ghost" style="margin-top:12px;width:100%;" onclick="quickOrder('Papadavada')">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </button>
+        </div>
+
+        <div class="food-card reveal">
+          <div class="food-thumb">
+            <!-- ✅ Fixed path -->
+            <img src="assets/img/pic03.png" alt="Idly Powder">
+          </div>
+          <div class="food-top">
+            <h3 style="font-size:16px;">Idly Powder</h3>
+            <div class="price">RS 50</div>
+          </div>
+          <p>Flavor-packed idly powder blended with roasted spices — perfect with ghee and dosa.</p>
+          <button class="btn btn-ghost" style="margin-top:12px;width:100%;" onclick="quickOrder('Idly Powder')">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Contact Us (WhatsApp Form)</h2>
+          <p>
+            Send your order details using WhatsApp instantly. Fill the form and click “Send on WhatsApp”.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-card reveal">
+          <h3 style="font-size:18px;margin-bottom:10px;">WhatsApp Contact Form</h3>
+
+          <form id="waForm">
+            <div class="field">
+              <label>Your Name</label>
+              <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="field">
+              <label>Mobile Number</label>
+              <input type="tel" id="phone" placeholder="e.g. +91 50 000 0000" required>
+            </div>
+
+            <div class="field">
+              <label>Food / Order Details</label>
+              <textarea id="message" placeholder="Example: 2x Papadavada, 1x Sambar Powder, Delivery to ..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              <i class="fa-brands fa-whatsapp"></i> Send on WhatsApp
+            </button>
+          </form>
+
+          <p style="margin-top:10px;color:var(--muted);font-size:12px;">
+            ✅ This will open WhatsApp with your message ready to send.
+          </p>
+        </div>
+
+        <div class="contact-card reveal">
+          <h3 style="font-size:18px;margin-bottom:10px;">Company Details</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.7;">
+            Visit us or contact us anytime. We deliver fast and fresh foods across Vadakekkad and Punnayurkulam .
+          </p>
+
+          <div class="mini" style="margin-top:14px;">
+            <span><i class="fa-solid fa-location-dot"></i> Kochannur, Thrissur, Kerala, India</span>
+            <span><i class="fa-solid fa-clock"></i> 10AM - 05PM</span>
+            <span><i class="fa-solid fa-phone"></i> +91 858 990 0277</span>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button class="btn btn-ghost" onclick="openWhatsAppGeneral()">
+              <i class="fa-brands fa-whatsapp"></i> Chat Now on WhatsApp
+            </button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Follow us</p>
+            <div class="social">
+              <a class="icon-btn" href="https://www.instagram.com/nuvlyfoods/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+             <!-- <a class="icon-btn" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a class="icon-btn" href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>-->
+              <a class="icon-btn" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand">
+          <div class="logo"><i class="fa-solid fa-bowl-food"></i></div>
+          <span>Nuvly <small>Fresh Food Daily</small></span>
+        </div>
+
+        <div class="copyright">
+          © <span id="year"></span>  <a href="https:\\www.adiinnovation.com"> www.adiinnovation.com</a> All Rights Reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="wa-float" href="#" onclick="openWhatsAppGeneral()" aria-label="WhatsApp Chat">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // ✅ Put your WhatsApp number here (without +)
+    const WHATSAPP_NUMBER = "918589900277";
+
+    // Smooth scroll
+    function scrollToId(id){
+      document.getElementById(id).scrollIntoView({behavior:"smooth"});
+    }
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.style.display = (mobileMenu.style.display === "block") ? "none" : "block";
+    });
+
+    function closeMenu(){
+      mobileMenu.style.display = "none";
+    }
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reveal animation on scroll
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // WhatsApp form
+    document.getElementById("waForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const finalMsg =
+`Hello Nuvly Foods 👋
+Name: ${name}
+Mobile: ${phone}
+
+Order Details:
+${message}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(finalMsg)}`;
+      window.open(url, "_blank");
+    });
+
+    // Quick order buttons
+    function quickOrder(itemName){
+      const finalMsg = `Hello Nuvly Foods 👋%0A%0AI want to order: *${itemName}*%0A%0APlease share price & delivery time.`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${finalMsg}`;
+      window.open(url, "_blank");
+    }
+
+    // General WhatsApp Chat
+    function openWhatsAppGeneral(){
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nuvly Foods 👋 I want to place an order.")}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
